@@ -1,0 +1,8 @@
+- id: diffwisp
+  name: Diffwisp · staged changes
+  description: Review the complete staged snapshot and gate confirmed new observations
+  language: python
+  entry: diffwisp scan --staged --fail-on confirmed
+  pass_filenames: false
+  always_run: true
+  minimum_pre_commit_version: "3.0.0"

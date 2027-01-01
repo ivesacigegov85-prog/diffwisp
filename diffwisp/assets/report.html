@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; connect-src @@LIVE@@; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>@@TITLE@@ · Diffwisp</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<noscript><pre>@@FALLBACK@@</pre></noscript>
+<header id="header"></header>
+<main>
+<section id="hero"></section>
+<section id="overview"></section>
+<div id="notices"></div>
+<nav id="tabs"></nav>
+<section id="content"></section>
+<footer id="foot"></footer>
+</main>
+<dialog id="manual"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

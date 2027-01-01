@@ -1,0 +1,52 @@
+name: Diffwisp change review
+description: Review a Git change locally and append the evidence to the GitHub job summary
+author: Diffwisp contributors
+branding:
+  icon: git-pull-request
+  color: purple
+inputs:
+  base:
+    description: Target commit or branch. Defaults to the pull request base.
+    required: false
+  head:
+    description: Head commit or branch. Defaults to the pull request head or HEAD.
+    required: false
+  fail-on:
+    description: Gate on never, confirmed, error, warning, or info
+    required: false
+    default: never
+  min-score:
+    description: Optional lower bound for the normalized score
+    required: false
+  include-source:
+    description: Set true to include source previews in local runner exports
+    required: false
+    default: "false"
+outputs:
+  report-path:
+    description: Absolute path of the output directory, on this runner only
+    value: ${{ steps.review.outputs.report-path }}
+  score:
+    description: Normalized score after the change, blank if unassessed
+    value: ${{ steps.review.outputs.score }}
+  introduced:
+    description: Number of new observations
+    value: ${{ steps.review.outputs.introduced }}
+runs:
+  using: composite
+  steps:
+    - name: Set up review interpreter
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+    - name: Review local Git objects
+      id: review
+      shell: bash
+      env:
+        REVIEW_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        REVIEW_HEAD: ${{ inputs.head || github.event.pull_request.head.sha || 'HEAD' }}
+        REVIEW_PR: ${{ github.event.pull_request.number }}
+        REVIEW_FAIL_ON: ${{ inputs.fail-on }}
+        REVIEW_MIN_SCORE: ${{ inputs.min-score }}
+        REVIEW_INCLUDE_SOURCE: ${{ inputs.include-source }}
+      run: python -I "$GITHUB_ACTION_PATH/tools/action.py"

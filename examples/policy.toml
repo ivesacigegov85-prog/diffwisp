@@ -1,0 +1,23 @@
+# Explicit opt-in with --config. Weights must total 100.
+complexity = 12
+churn = 80
+max_files = 400
+max_context = 250
+max_bytes = 512000
+max_diff_lines = 600
+context = 3
+include_source = true
+exclude = ["generated/*", "*/dist/*"]
+disabled = []
+
+[weights]
+correctness = 30
+maintainability = 20
+reliability = 20
+tests = 15
+performance = 10
+documentation = 5
+
+[penalties]
+DW204 = 1
+DW302 = 9

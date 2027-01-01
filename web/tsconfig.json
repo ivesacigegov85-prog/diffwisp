@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2021", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "outFile": "../diffwisp/assets/report.js",
+    "module": "none",
+    "newLine": "lf",
+    "noEmitOnError": true,
+    "removeComments": true
+  },
+  "files": ["report.ts"]
+}

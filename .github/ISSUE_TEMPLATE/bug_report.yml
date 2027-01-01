@@ -1,0 +1,27 @@
+name: Report a problem
+description: Share a reproducible bug, false positive or missed regression.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use sanitized examples. See SECURITY.md before sharing sensitive details.
+  - type: input
+    id: version
+    attributes:
+      label: Diffwisp version and environment
+      description: Include the OS, Git and Python versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal before and after, with the command you ran
+      description: Include the rule ID and relevant policy settings where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true

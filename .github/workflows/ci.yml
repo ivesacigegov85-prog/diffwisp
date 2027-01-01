@@ -1,0 +1,75 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.13"
+          - os: ubuntu-latest
+            python: "3.14"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: "python -m pip install --only-binary=:all: --require-hashes -r requirements.lock"
+      - run: python tools/verify_licenses.py
+      - run: python -m pip install --no-deps .
+      - run: python -m pip check
+      - run: python -X dev -W error -m unittest discover -s tests -t .
+      - name: Exercise installed wheel and all renderers
+        run: python -I -m diffwisp demo --out-dir diffwisp-reports
+      - name: Verify the checked-in examples
+        if: matrix.python == '3.12'
+        run: python tools/examples.py --check
+      - name: Review a real commit
+        run: python -I -m diffwisp scan --commit HEAD --no-source --format github -o diffwisp-reports/commit.md
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check .
+      - run: ruff format --check .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Compile strict TypeScript and verify the packaged script
+        working-directory: web
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          git diff --exit-code -- ../diffwisp/assets/report.js

@@ -1,0 +1,790 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Diffwisp review",
+  "description": "JSON exported by diffwisp scan --format json. Unknown properties may be added in compatible versions.",
+  "type": "object",
+  "required": [
+    "version",
+    "schema_version",
+    "repository",
+    "mode",
+    "base",
+    "head",
+    "policy",
+    "changes",
+    "findings",
+    "scores",
+    "metrics",
+    "warnings"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "base": {
+      "type": "string"
+    },
+    "head": {
+      "type": "string"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/change"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "before",
+        "after",
+        "comparable",
+        "delta"
+      ],
+      "properties": {
+        "before": {
+          "$ref": "#/$defs/score"
+        },
+        "after": {
+          "$ref": "#/$defs/score"
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "delta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "complexity",
+        "tests",
+        "coverage",
+        "dependencies"
+      ],
+      "properties": {
+        "complexity": {
+          "$ref": "#/$defs/measurement"
+        },
+        "tests": {
+          "$ref": "#/$defs/measurement"
+        },
+        "coverage": {
+          "type": "object",
+          "required": [
+            "before",
+            "after",
+            "delta"
+          ],
+          "properties": {
+            "before": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "required": [
+            "before",
+            "after",
+            "delta",
+            "added",
+            "removed"
+          ],
+          "properties": {
+            "before": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "after": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "added": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "removed": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "required": [
+        "weights",
+        "penalties",
+        "disabled",
+        "exclude",
+        "complexity",
+        "churn",
+        "max_bytes",
+        "max_files",
+        "max_context",
+        "max_diff_lines",
+        "context",
+        "include_source",
+        "plugins",
+        "inventories"
+      ],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": [
+            "correctness",
+            "maintainability",
+            "reliability",
+            "tests",
+            "performance",
+            "documentation"
+          ],
+          "properties": {
+            "correctness": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maintainability": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reliability": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tests": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "performance": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "documentation": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "penalties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "disabled": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]{1,9}[0-9]{3}$"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complexity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "churn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_context": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_diff_lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "include_source": {
+          "type": "boolean"
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inventories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "path",
+        "old_path",
+        "kind",
+        "additions",
+        "deletions",
+        "hunks",
+        "language",
+        "skipped",
+        "truncated",
+        "diff_available",
+        "counts_available"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "old_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "added",
+            "deleted",
+            "modified",
+            "renamed",
+            "type",
+            "conflict"
+          ]
+        },
+        "additions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deletions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "old_start",
+              "new_start",
+              "lines"
+            ],
+            "properties": {
+              "old_start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "new_start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/line"
+                }
+              }
+            }
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "skipped": {
+          "type": "string"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "diff_available": {
+          "type": "boolean"
+        },
+        "counts_available": {
+          "type": "boolean"
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "kind",
+        "old",
+        "new",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "add",
+            "delete",
+            "context"
+          ]
+        },
+        "old": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "new": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "add"
+            },
+            "old": {
+              "type": "null"
+            },
+            "new": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "delete"
+            },
+            "old": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "new": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "context"
+            },
+            "old": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "new": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "rule",
+        "title",
+        "category",
+        "severity",
+        "path",
+        "line",
+        "side",
+        "evidence",
+        "evidence_zh",
+        "confidence",
+        "confirmed",
+        "fix",
+        "acceptance",
+        "fingerprint",
+        "status",
+        "deduction",
+        "previous_line",
+        "previous_path"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{1,9}[0-9]{3}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "correctness",
+            "maintainability",
+            "reliability",
+            "tests",
+            "performance",
+            "documentation"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "side": {
+          "enum": [
+            "before",
+            "after",
+            "metric"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "evidence_zh": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "acceptance": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "status": {
+          "enum": [
+            "new",
+            "existing",
+            "resolved",
+            "unverified"
+          ]
+        },
+        "deduction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "previous_line": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "previous_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "confirmed": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "const": 1
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "total",
+        "earned",
+        "assessed_weight",
+        "categories"
+      ],
+      "properties": {
+        "total": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "earned": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assessed_weight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "categories": {
+          "type": "object",
+          "required": [
+            "correctness",
+            "maintainability",
+            "reliability",
+            "tests",
+            "performance",
+            "documentation"
+          ],
+          "properties": {
+            "correctness": {
+              "$ref": "#/$defs/dimension"
+            },
+            "maintainability": {
+              "$ref": "#/$defs/dimension"
+            },
+            "reliability": {
+              "$ref": "#/$defs/dimension"
+            },
+            "tests": {
+              "$ref": "#/$defs/dimension"
+            },
+            "performance": {
+              "$ref": "#/$defs/dimension"
+            },
+            "documentation": {
+              "$ref": "#/$defs/dimension"
+            }
+          }
+        }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "required": [
+        "weight",
+        "earned",
+        "status",
+        "deductions"
+      ],
+      "properties": {
+        "weight": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "earned": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "status": {
+          "enum": [
+            "assessed",
+            "disabled",
+            "unassessed"
+          ]
+        },
+        "deductions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deduction"
+          }
+        }
+      }
+    },
+    "deduction": {
+      "type": "object",
+      "required": [
+        "rule",
+        "path",
+        "line",
+        "side",
+        "reason",
+        "reason_zh",
+        "cost",
+        "confidence",
+        "deducted",
+        "capped",
+        "fingerprint"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{1,9}[0-9]{3}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "side": {
+          "enum": [
+            "before",
+            "after",
+            "metric"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "reason_zh": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "deducted": {
+          "type": "number",
+          "minimum": 0
+        },
+        "capped": {
+          "type": "boolean"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "before",
+        "after",
+        "delta"
+      ],
+      "properties": {
+        "before": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "after": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

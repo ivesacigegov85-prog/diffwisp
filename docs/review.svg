@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="626" viewBox="0 0 1152 626" role="img" aria-labelledby="title desc">
+  <title id="title">Diffwisp review of the little-store checkout change</title>
+  <desc id="desc">The score moves from 99 to 65.6. Six new observations include an empty handler and a method that needs verification. A diff shows order.schedule_retry() replaced by pass.</desc>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eae8ff"/><stop offset=".58" stop-color="#f5f6fe"/><stop offset="1" stop-color="#e0eaf9"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#9080ff"/><stop offset="1" stop-color="#5941dc"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #202337; font-size: 16px }
+      .b { font-weight: 650 } .small { font-size: 14px } .muted { fill: #616b81 }
+      .accent { fill: #5943d3 } .head { font-size: 22px; font-weight: 700 }
+      .good { fill: #087953 } .bad { fill: #b73550 }
+      .code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 16px }
+      .line { fill: none; stroke: #e4e5f0; stroke-width: 1.25 }
+      .card { fill: #fff; stroke: #dfe2ee; stroke-width: 1.1 }
+    </style>
+  </defs>
+  <rect width="1152" height="626" rx="20" fill="url(#backdrop)"/>
+  <rect x="32" y="33" width="1088" height="571" rx="19" fill="#6f709d" opacity=".09"/>
+  <rect x="32" y="24" width="1088" height="572" rx="18" fill="#f8f9fd" stroke="#d5d8eb"/>
+  <path d="M50 25H1102Q1119 25 1119 42V91H33V42Q33 25 50 25" fill="#fff"/>
+  <path d="M33 91H1119" class="line"/>
+  <g transform="translate(60 40)">
+    <path fill="#6555ef" d="M4 5h14a13 13 0 0 1 0 26H4l6-8h8a5 5 0 0 0 0-10h-8Z"/>
+    <path fill="#b3a8ff" d="m4 5 6 8h8l-6-8Z"/>
+    <path fill="#4739c9" d="m4 31 6-8h8l-6 8Z"/>
+    <path fill="#7866ff" d="m1 15 4 3-4 3h12l4-3-4-3Z"/>
+  </g>
+  <text x="103" y="66" class="head">Diffwisp</text>
+  <path d="M217 45V72" class="line"/>
+  <text x="238" y="64" class="b">little-store</text>
+  <text x="344" y="64" class="muted">/</text>
+  <text x="364" y="64" class="muted">main</text>
+  <path d="M417 58h17m-6-6 6 6-6 6" stroke="#8a93a7" stroke-width="1.8" fill="none"/>
+  <text x="448" y="64" class="muted">feat/checkout</text>
+  <rect x="941" y="42" width="147" height="32" rx="16" fill="#f0efff"/>
+  <circle cx="962" cy="58" r="4" fill="#6959e2"/>
+  <text x="975" y="63" class="accent small b">Sample review</text>
+
+  <rect x="61" y="115" width="1029" height="138" rx="14" class="card"/>
+  <circle cx="138" cy="184" r="47" stroke="#efedf9" stroke-width="9" fill="none"/>
+  <circle cx="138" cy="184" r="47" stroke="url(#arc)" stroke-width="9" stroke-dasharray="193.72 295.31" stroke-linecap="round" fill="none" transform="rotate(-90 138 184)"/>
+  <text x="138" y="188" text-anchor="middle" style="font-size:27px;font-weight:700">65.6</text>
+  <text x="138" y="207" text-anchor="middle" class="small muted">/ 100</text>
+  <text x="209" y="175" class="b" style="font-size:18px">Quality score</text>
+  <rect x="209" y="190" width="74" height="26" rx="6" fill="#ffebef"/>
+  <text x="219" y="208" class="bad small b">−33.4</text><text x="293" y="208" class="muted small">from 99</text>
+  <path d="M384 140V229M742 140V229" class="line"/>
+  <text x="415" y="161" class="b" style="font-size:18px">6 new findings</text>
+  <text x="712" y="161" text-anchor="end" class="good b small">1 resolved</text>
+  <rect x="416" y="179" width="96" height="9" rx="4" fill="#ee5367"/>
+  <rect x="516" y="179" width="146" height="9" rx="4" fill="#efa135"/>
+  <rect x="666" y="179" width="46" height="9" rx="4" fill="#6189e4"/>
+  <circle cx="421" cy="212" r="4" fill="#ee5367"/><text x="432" y="217" class="small">2 errors</text>
+  <circle cx="512" cy="212" r="4" fill="#efa135"/><text x="523" y="217" class="small">3 warnings</text>
+  <circle cx="653" cy="212" r="4" fill="#6189e4"/><text x="664" y="217" class="small">1 info</text>
+  <text x="774" y="159" class="muted">Complexity</text><text x="1058" y="159" text-anchor="end" class="b">8　→　7</text>
+  <text x="774" y="190" class="muted">Line coverage</text><text x="1058" y="190" text-anchor="end" class="bad b">92.4%　→　87.2%</text>
+  <text x="774" y="221" class="muted">Dependencies</text><text x="1058" y="221" text-anchor="end" class="b">2　→　3</text>
+
+  <text x="64" y="294" class="b accent">Findings</text>
+  <text x="181" y="294" class="muted">Changes</text>
+  <text x="295" y="294" class="muted">Scorecard</text>
+  <text x="1087" y="294" text-anchor="end" class="muted small">5 files changed　<tspan class="good b">+6</tspan>　<tspan class="bad b">−11</tspan></text>
+  <path d="M62 308H1090" class="line"/>
+  <path d="M62 308H135" stroke="#6955e9" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="61" y="328" width="370" height="241" rx="14" class="card"/>
+  <rect x="69" y="336" width="354" height="105" rx="9" fill="#f1efff" stroke="#cec7ff"/>
+  <circle cx="94" cy="364" r="10" fill="#ffdae2"/><text x="94" y="369" class="bad b small" text-anchor="middle">!</text>
+  <text x="115" y="370" class="b">Exception silently discarded</text>
+  <text x="115" y="397" class="muted code small">src/checkout.py:14</text>
+  <text x="115" y="423" class="small muted">DW302　·　<tspan class="good b">Confirmed</tspan></text>
+  <circle cx="94" cy="479" r="10" fill="#ffdae2"/><text x="94" y="484" class="bad b small" text-anchor="middle">!</text>
+  <text x="115" y="485" class="b">Method not found on local class</text>
+  <text x="115" y="512" class="muted code small">src/checkout.py:8</text>
+  <text x="115" y="538" class="small muted">DW104　·　93% confidence</text>
+
+  <rect x="450" y="328" width="640" height="241" rx="14" class="card"/>
+  <text x="474" y="365" class="head">Exception silently discarded</text>
+  <rect x="997" y="346" width="70" height="26" rx="6" fill="#fff0f3"/>
+  <text x="1032" y="364" text-anchor="middle" class="small bad b">−9 pts</text>
+  <text x="474" y="396" class="muted">The handler for TimeoutError has no action or re-raise.</text>
+  <rect x="474" y="414" width="592" height="91" rx="7" fill="#f6f7fb"/>
+  <rect x="474" y="444" width="592" height="30" fill="#ffebef"/>
+  <rect x="474" y="474" width="592" height="30" fill="#dcf7ed"/>
+  <g class="code">
+    <text x="488" y="435" class="muted code">13　14</text><text x="586" y="435" class="code">except TimeoutError:</text>
+    <text x="488" y="465" class="bad code">14</text><text x="558" y="465" class="bad code">−</text>
+    <text x="624" y="465" class="bad code">order.schedule_retry()</text>
+    <text x="524" y="495" class="good code">15</text><text x="558" y="495" class="good code">+</text><text x="624" y="495" class="good code">pass</text>
+  </g>
+  <rect x="474" y="519" width="175" height="34" rx="7" fill="#604cdd"/>
+  <path d="M491 530h11v12h-11z M494 527h11v12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="515" y="541" class="small b" style="fill:white">Copy fix prompt</text>
+  <text x="1065" y="541" text-anchor="end" class="small muted">2 confirmed observations</text>
+</svg>

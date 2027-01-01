@@ -1,0 +1,22 @@
+name: Suggest a rule or adapter
+description: Describe a concrete review decision the project could improve.
+title: "[Rule] "
+body:
+  - type: textarea
+    id: risk
+    attributes:
+      label: Example change and impact
+      description: Use fictional code or data you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence would support a finding?
+      description: Explain how a maintainer could verify the result.
+    validations:
+      required: true
+  - type: textarea
+    id: exception
+    attributes:
+      label: When should the tool stay quiet?
