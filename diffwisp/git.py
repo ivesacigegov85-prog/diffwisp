@@ -12,8 +12,7 @@ from .model import ReviewError, Unavailable
 
 # Default scans never start a remote fetch, even in a partial clone.
 GIT_ENV = {"GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1"}
-GIT = [
-    "git",
+GIT_FLAGS = [
     "-c",
     "core.fsmonitor=false",
     "-c",
@@ -23,6 +22,29 @@ GIT = [
     "--no-pager",
     "--no-replace-objects",
 ]
+
+
+def _windows_git(search: list[str], fallback: list[Path]) -> str:
+    """Only search explicit absolute locations, never the implicit working directory."""
+    paths = [Path(item.strip('"')) for item in search if item]
+    for folder in [*paths, *fallback]:
+        if folder.is_absolute() and (candidate := folder / "git.exe").is_file():
+            return str(candidate)
+    raise ReviewError("Git 2.36+ is required. Install Git for Windows and check PATH.")
+
+
+def _git_program() -> str:
+    if os.name != "nt":
+        return "git"
+    home = Path.home()
+    return _windows_git(
+        os.get_exec_path(),
+        [
+            Path(os.getenv("PROGRAMFILES", "")) / "Git/cmd",
+            Path(os.getenv("LOCALAPPDATA", "")) / "Programs/Git/cmd",
+            home / ".cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd",
+        ],
+    )
 
 
 @dataclass(frozen=True)
@@ -141,6 +163,7 @@ class Repository:
         self.root = directory.resolve()
         if not self.root.is_dir():
             raise ReviewError(f"Not a directory: {self.root}")
+        self.command = [_git_program(), *GIT_FLAGS]
         self.env = {
             k: v
             for k, v in os.environ.items()
@@ -171,7 +194,7 @@ class Repository:
     def git(self, *args: str, optional=False) -> bytes:
         try:
             result = subprocess.run(
-                [*GIT, *args],
+                [*self.command, *args],
                 cwd=self.root,
                 env=self.env,
                 capture_output=True,
@@ -202,7 +225,7 @@ class Repository:
     def blob(self, oid: str, limit: int) -> bytes:
         if not self._batch:
             self._batch = subprocess.Popen(
-                [*GIT, "cat-file", "--batch-command"],
+                [*self.command, "cat-file", "--batch-command"],
                 cwd=self.root,
                 env=self.env,
                 stdin=subprocess.PIPE,

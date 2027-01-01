@@ -1,0 +1,62 @@
+{
+  "python-3.14.11-embed-amd64.zip": {
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+    "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+  },
+  "python-3.14.11-embed-amd64.zip.spdx.json": {
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip.spdx.json",
+    "sha256": "7183fc1df472e219e802993ea8d0bd71349e9abda58e4af4cee200f8d4c5b40a"
+  },
+  "bzip2.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython-source-deps/bzip2-1.0.8/LICENSE",
+    "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3"
+  },
+  "expat.txt": {
+    "url": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_11_0/expat/COPYING",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
+  },
+  "hacl.txt": {
+    "url": "https://raw.githubusercontent.com/hacl-star/hacl-star/8ba599b2f6c9701b3dc961db895b0856a2210f76/LICENSE",
+    "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851"
+  },
+  "libffi.txt": {
+    "url": "https://raw.githubusercontent.com/libffi/libffi/v3.4.4/LICENSE",
+    "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388"
+  },
+  "libtommath.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython-source-deps/tcl-9.0.5.0/libtommath/LICENSE",
+    "sha256": "2fa64b163659f41965c9815882a8296d3d03ff546b76153e11445f9bdecf955a"
+  },
+  "macholib.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.14.11/Lib/ctypes/macholib/README.ctypes",
+    "sha256": "dc29d1da83b6a0a09a41647e4111eee878ed079c2d6b54a98fd6d8b88dd581f2"
+  },
+  "mpdecimal.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython-source-deps/mpdecimal-4.0.0/COPYRIGHT.txt",
+    "sha256": "2713324211652ce4a60e6e21e54f9dc3004299e591b0933a352f1a89c5fb53c2"
+  },
+  "openssl.txt": {
+    "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/LICENSE.txt",
+    "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+  },
+  "xz.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython-source-deps/xz-5.2.5/COPYING",
+    "sha256": "bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c"
+  },
+  "zlib-ng.txt": {
+    "url": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.2.5/LICENSE.md",
+    "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee"
+  },
+  "zstd.txt": {
+    "url": "https://raw.githubusercontent.com/facebook/zstd/v1.6.0/LICENSE",
+    "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+  },
+  "python-notices.rst": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.14.11/Doc/license.rst",
+    "sha256": "8a7329b25131f64b2bea284155f0824876b1af9f4a2f970e6335751d97dfa6dd"
+  },
+  "tcl.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython-source-deps/tcl-9.0.5.0/license.terms",
+    "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
+  }
+}

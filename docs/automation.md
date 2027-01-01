@@ -4,7 +4,7 @@
 
 This repository exposes a [composite action](../action.yml). The action reads already checked-out Git objects, compares the common ancestor to the PR head and appends a compact review to the GitHub job summary.
 
-Save this example as `.github/workflows/review.yml` in a repository you maintain. The example uses the development branch so it works from a fresh checkout. For a production configuration replace `@main` with a full, reviewed Diffwisp commit SHA. Use the published action from a trusted ref. Do not execute a copy supplied by a pull request.
+Save this example as `.github/workflows/review.yml` in a repository you maintain. These examples pin the action and hook to a [tested commit](https://github.com/ivesacigegov85-prog/diffwisp/actions/runs/53131945175). Review changes before updating to a different SHA. Do not execute a copy supplied by a pull request.
 
 ```yaml
 name: Review changes
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - name: Review the PR
         id: review
-        uses: ivesacigegov85-prog/diffwisp@main
+        uses: ivesacigegov85-prog/diffwisp@56c8afe75aec91e25f90a1c7d054d77247ab1689
         with:
           fail-on: never
 ```
@@ -61,7 +61,7 @@ The included [hook](../.pre-commit-hooks.yaml) reviews the full index and gates 
 ```yaml
 repos:
   - repo: https://github.com/ivesacigegov85-prog/diffwisp
-    rev: REPLACE_WITH_REVIEWED_COMMIT_SHA
+    rev: 56c8afe75aec91e25f90a1c7d054d77247ab1689
     hooks:
       - id: diffwisp
 ```

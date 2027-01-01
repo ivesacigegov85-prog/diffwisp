@@ -39,11 +39,29 @@ Local release verification also used PyYAML 6.0.5, jsonschema 4.26.0, jsonschema
 
 Third-party plugins are user-selected executable programs and are not part of this audit. Review them separately before use.
 
-## MIT notices from the installed parser distributions
+## Optional Windows x64 bundle
+
+The [portable builder](tools/build_windows.py) combines the same wheels with the [CPython 3.14.11 Windows x64 embedded distribution](https://www.python.org/downloads/release/python-31411/). It changes the `python314._pth` search path to add the private app directory. It preserves the runtime binaries, their license file and the individual wheel notices. The [lock file](tools/windows.lock.json) identifies each upstream source and its SHA-256. The built folder carries these supplementary texts and the original [Python SPDX inventory](https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip.spdx.json) under `notices/`. This upstream inventory describes Python, not the finished Diffwisp folder.
+
+| Component | License evidence in the bundle |
+| --- | --- |
+| CPython 3.14.11 and standard library | PSF-2.0 with historical and third-party notices in `runtime/LICENSE.txt` and `notices/python-notices.rst`. [Python notices](https://docs.python.org/3.14/license.html) |
+| Microsoft Distributable Code, including Visual C++ runtime DLLs | **Proprietary Windows redistribution conditions** in the section “Additional Conditions for this Windows binary build” of `runtime/LICENSE.txt`. The project MIT grant does not cover Microsoft code. Read these conditions before redistribution. |
+| bzip2 1.0.8, Expat 2.11.0, libffi 3.4.4 | bzip2 permissive terms, MIT, MIT. See `bzip2.txt`, `expat.txt`, `libffi.txt`. |
+| HACL* at `8ba599b` | The upstream repository carries Apache-2.0 in `hacl.txt`. CPython's [vendored files](https://github.com/python/cpython/tree/v3.14.11/Modules/_hacl) also carry the MIT notice reproduced below. |
+| macholib 1.0, mpdecimal 4.0.0, OpenSSL 3.5.10 | MIT or PSF, BSD-2-Clause, Apache-2.0. See `macholib.txt`, `mpdecimal.txt`, `openssl.txt`. |
+| SQLite 3.50.4, liblzma from XZ 5.2.5, LibTomMath | [SQLite public domain](https://sqlite.org/copyright.html), public domain library portion of `xz.txt`, public domain dedication in `libtommath.txt`. LibTomMath is supplied with the Tcl dependencies. |
+| zlib-ng 2.2.5, Zstandard 1.6.0 | Zlib and BSD-3-Clause respectively. See `zlib-ng.txt` and `zstd.txt`. |
+
+For entries marked `NOASSERTION` in SPDX we reviewed the additional upstream notices. Python's inventory includes mpdecimal 2.5.1 as well as 4.0.0. The [Windows build inputs](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat) and `decimal.__libmpdec_version__` identify 4.0.0 for this binary. The inventory names Tcl and Tk 9.0.5.0. The embedded archive contains `libtommath.dll` and omits the Tk GUI toolkit and `_tkinter`. The supplementary `tcl.txt` records Tcl's permissive terms. The folder picker uses PowerShell and Windows Forms from the host OS. Git remains external.
+
+## MIT notices from the installed parser distributions and optional runtime
 
 - tree-sitter — Copyright (c) 2019 Max Brunsfeld, GitHub
 - tree-sitter-javascript — Copyright (c) 2014 Max Brunsfeld
 - tree-sitter-typescript — Copyright (c) 2017 Max Brunsfeld
+- CPython HACL* files — Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation
+- CPython HACL* files — Copyright (c) 2022-2023 HACL* Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

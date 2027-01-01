@@ -12,7 +12,9 @@ Diffwisp compares two Git snapshots on your machine. It shows what changed, whic
 
 ## Run in a minute
 
-Use Python 3.11+ and Git 2.36+. Install in a virtual environment, then try the synthetic checkout example anywhere.
+On Windows x64 a [portable folder](docs/windows.md) can also be built from source. Its two launchers open the demo or a repository picker. No separate Python installation is needed to run that folder.
+
+For the CLI, use Python 3.11+ and Git 2.36+. Install in a virtual environment, then try the synthetic checkout example anywhere.
 
 ```sh
 python -m pip install "git+https://github.com/ivesacigegov85-prog/diffwisp.git"

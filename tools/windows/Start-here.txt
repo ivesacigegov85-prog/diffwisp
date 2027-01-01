@@ -1,0 +1,32 @@
+Diffwisp · Windows x64
+
+简体中文
+请先解压整个文件夹，再双击 Demo.cmd 查看中文演示，演示无需 Git。
+双击 Review.cmd 选择本机 Git 仓库，或将文件夹拖到 Review.cmd 上。
+扫描真实项目需 Git 2.36 或更高版本。支持 PATH、Git for Windows 常用目录和 Codex 自带的 Git。
+不需要另装 Python、Node 或 AI 服务。运行时不会访问模型或上传代码。
+
+如果 AI 修改前已有未提交的工作，可在命令提示符中执行以下操作。
+  diffwisp.cmd snapshot "D:\my project"
+  diffwisp.cmd scan "D:\my project" --since before --lang zh --open
+  diffwisp.cmd snapshot "D:\my project" --delete
+本地快照会在当前工作区的 Git 元数据中保存未提交的明文源码。用完请清理。
+报告也可能含有代码和路径。分享前请核对，命令行可用 --no-source 省略源码预览。
+
+English
+Extract the entire folder first. Double-click Demo.cmd for a synthetic example.
+Open Review.cmd to pick a project or drop a Git repository folder onto it.
+The shortcuts open the viewer in Chinese. Use EN in its header for English.
+Use the included diffwisp.cmd from a terminal for all CLI options.
+  diffwisp.cmd demo --open
+  diffwisp.cmd scan "D:\my project" --open
+  diffwisp.cmd scan --help
+A real scan requires Git 2.36+ on PATH, in a standard Git for Windows folder or in Codex. The bundle has its own isolated Python.
+Treat saved snapshots and reports as private source. Use --no-source to omit previews.
+Only run trusted plugins. Check the evidence before applying suggestions.
+
+Project · https://github.com/ivesacigegov85-prog/diffwisp
+License · LICENSE and THIRD_PARTY.md
+Runtime · runtime\LICENSE.txt and notices\
+Windows 二进制包含微软可再发行组件。分发前请阅读 runtime\LICENSE.txt 中的附加条件。
+The runtime includes Microsoft Distributable Code. Read its terms before redistribution.

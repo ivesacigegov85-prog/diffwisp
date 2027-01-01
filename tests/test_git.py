@@ -1,8 +1,21 @@
 from diffwisp.engine import review
-from diffwisp.git import Entry, Repository, Tree
+from diffwisp.git import Entry, Repository, Tree, _windows_git
 from diffwisp.model import ReviewError, Unavailable
 
 from .support import GitSandbox, Sandbox, codes
+
+
+class WindowsDiscoveryTests(Sandbox):
+    def test_explicit_path_precedes_bundled_git(self):
+        found = self.put("Git tools/cmd/git.exe", b"")
+        fallback = self.put("bundle/git.exe", b"")
+        self.assertEqual(_windows_git([f'"{found.parent}"'], [fallback.parent]), str(found))
+        self.assertEqual(_windows_git([], [fallback.parent]), str(fallback))
+
+    def test_no_implicit_current_directory_or_cmd_wrappers(self):
+        self.put("wrappers/git.cmd", "")
+        with self.assertRaisesRegex(ReviewError, "Git 2.36"):
+            _windows_git(["", ".", "relative", str(self.root / "wrappers")], [])
 
 
 class RepositoryTests(GitSandbox):

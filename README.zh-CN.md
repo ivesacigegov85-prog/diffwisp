@@ -12,7 +12,9 @@ Diffwisp 在本机读取两个 Git 快照，找出新增、仍然存在、已解
 
 ## 三步上手
 
-需要 Python 3.11 或更高版本，以及 Git 2.36 或更高版本。建议在虚拟环境中安装。Windows 没有 `python` 命令时可以使用 `py`。
+有 [Windows x64 便携包](docs/windows.md) 时，先完整解压，再双击 `Demo.cmd` 体验演示，或双击 `Review.cmd` 选择本机仓库。运行便携包无需另装 Python。
+
+使用常规命令行安装需要 Python 3.11 或更高版本，以及 Git 2.36 或更高版本。建议在虚拟环境中安装。Windows 没有 `python` 命令时可以使用 `py`。
 
 ```sh
 python -m pip install "git+https://github.com/ivesacigegov85-prog/diffwisp.git"
