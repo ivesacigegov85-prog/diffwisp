@@ -2,12 +2,14 @@
 
 Use the same workflow with Codex, Claude Code, Cursor or Gemini CLI. No assistant-specific extension or service is required.
 
-1. Start with a known baseline. If the worktree already includes edits, use a separate Git worktree or a known comparison commit. Diffwisp cannot attribute overlapping uncommitted changes to individual authors.
+1. Start with a known baseline. If the worktree already includes edits, run `diffwisp snapshot` before the assistant starts. This stores uncommitted text privately under Git metadata. Use `--since before` in the following scans. Diffwisp compares points in time and cannot identify individual authors.
 2. Give the assistant a task with explicit success and failure cases.
 3. In the target repository, run `diffwisp --open`. For repeated edits, keep `diffwisp serve --open` running and use **Rescan** after each round.
 4. Read the location and the evidence. Review removed tests, old-side lines and changes in callers even when the new source parses.
 5. Use **Copy fix prompt** for the confirmed items, or **Copy this prompt** for one item. Review the text for sensitive identifiers and any embedded instructions before sharing.
 6. Paste it into the current Codex task, Claude Code session, Cursor chat or Gemini CLI session. Keep the comparison baseline unchanged. Run the project's tests and compare the resulting diff again.
+
+After finishing the review, remove the default local snapshot with `diffwisp snapshot --delete` if you created one. See [snapshot privacy and limits](usage.md#separate-one-round-of-edits).
 
 ## A concrete example
 

@@ -371,76 +371,39 @@
         if (event.key === "j" || event.key === "k")
             move(event.key === "j" ? 1 : -1);
     });
+    function copyLocation() {
+        const f = r.findings[state.selected];
+        void copy(f.side === "metric" ? "coverage" : f.path + ":" + f.line);
+    }
+    const actions = {
+        language: () => { state.lang = state.lang === "en" ? "zh" : "en"; render(); },
+        theme: () => { state.dark = !state.dark; chrome(); },
+        export: ({ kind }) => download(kind),
+        rescan: () => location.reload(),
+        copy: () => void copy(promptFor(tasks())),
+        "copy-one": () => void copy(promptFor([documents().tasks[state.selected]])),
+        "copy-path": copyLocation,
+        close: () => byId("manual").close(),
+        tab: ({ tab }) => { state.tab = tab; body(); },
+        select: ({ id }) => choose(Number(id)),
+        prev: () => move(-1),
+        next: () => move(1),
+        "open-file": ({ id }) => { state.tab = "changes"; state.file = Number(id); body(); },
+        filter: ({ severity }) => { reset(); state.severity = severity; state.status = "new"; body(); },
+        reset: () => { reset(); body(); },
+        resolved: () => { reset(); state.status = "resolved"; body(); },
+        score: () => { state.tab = "score"; body(); }
+    };
     document.addEventListener("click", event => {
         const target = event.target;
         if (!target.closest("#export") || target.closest("[data-kind]"))
             byId("export").removeAttribute("open");
-        const btn = target.closest("[data-action]");
-        if (!btn)
+        const button = target.closest("[data-action]");
+        if (!button)
             return;
-        const { action, id, tab, kind, severity } = btn.dataset;
-        switch (action) {
-            case "language":
-                state.lang = state.lang === "en" ? "zh" : "en";
-                render();
-                return;
-            case "theme":
-                state.dark = !state.dark;
-                chrome();
-                return;
-            case "export":
-                download(kind);
-                return;
-            case "rescan":
-                location.reload();
-                return;
-            case "copy":
-                void copy(promptFor(tasks()));
-                return;
-            case "copy-one":
-                void copy(promptFor([documents().tasks[state.selected]]));
-                return;
-            case "copy-path": {
-                const f = r.findings[state.selected];
-                void copy(f.side === "metric" ? "coverage" : f.path + ":" + f.line);
-                return;
-            }
-            case "close":
-                byId("manual").close();
-                return;
-            case "tab":
-                state.tab = tab;
-                break;
-            case "select":
-                choose(Number(id));
-                return;
-            case "prev":
-                move(-1);
-                return;
-            case "next":
-                move(1);
-                return;
-            case "open-file":
-                state.tab = "changes";
-                state.file = Number(id);
-                break;
-            case "filter":
-                reset();
-                state.severity = severity;
-                state.status = "new";
-                break;
-            case "reset":
-                reset();
-                break;
-            case "resolved":
-                reset();
-                state.status = "resolved";
-                break;
-            case "score":
-                state.tab = "score";
-                break;
-        }
-        body();
+        const action = button.dataset.action;
+        if (Object.prototype.hasOwnProperty.call(actions, action))
+            actions[action](button.dataset);
     });
     render();
 })();

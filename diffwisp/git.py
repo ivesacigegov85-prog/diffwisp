@@ -50,6 +50,8 @@ class Tree:
 
     def read(self, path: str, limit: int) -> str:
         entry = self.entries[path]
+        if entry.mode == "omitted":
+            raise Unavailable("contents omitted from the saved snapshot")
         if entry.mode == "160000":
             raise Unavailable("Git submodule")
         if entry.mode == "120000":

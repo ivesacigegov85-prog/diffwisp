@@ -58,25 +58,29 @@ def main():
         return 2
     # Keep the scanner isolated from both target modules and editable installs.
     packages = scratch / "packages"
-    subprocess.run(
-        [
-            sys.executable,
-            "-I",
-            "-m",
-            "pip",
-            "install",
-            "--disable-pip-version-check",
-            "--quiet",
-            "--only-binary=:all:",
-            "--require-hashes",
-            "--target",
-            str(packages),
-            "-r",
-            str(ROOT / "requirements.lock"),
-        ],
-        cwd=scratch,
-        check=True,
-    )
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-m",
+                "pip",
+                "install",
+                "--disable-pip-version-check",
+                "--quiet",
+                "--only-binary=:all:",
+                "--require-hashes",
+                "--target",
+                str(packages),
+                "-r",
+                str(ROOT / "requirements.lock"),
+            ],
+            cwd=scratch,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, OSError) as exc:
+        print(f"Could not install the locked parser wheels: {exc}", file=sys.stderr)
+        return 2
     sys.path[:0] = [str(ROOT), str(packages)]
     from diffwisp.cli import main as run
 

@@ -177,6 +177,7 @@ LABELS = {
     "after": "修改后",
     "metric": "统计指标",
     "example": "示例",
+    "snapshot": "已保存的快照",
     "working tree": "工作区",
     "commit": "提交",
     "branches": "分支",

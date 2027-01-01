@@ -1,5 +1,7 @@
 # Diffwisp
 
+[![CI](https://github.com/ivesacigegov85-prog/diffwisp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ivesacigegov85-prog/diffwisp/actions/workflows/ci.yml)　Python 3.11+ · Git 2.36+ · [MIT](LICENSE)
+
 **让 AI 改完代码后，先看看这次改动带来了什么。**
 
 Diffwisp 在本机读取两个 Git 快照，找出新增、仍然存在、已解决和无法复核的问题。点开具体代码，核对证据，再把已确认的问题一键复制给 Codex、Claude Code、Cursor 或 Gemini CLI。核心检测无需购买 AI 服务，也无需注册账号。
@@ -28,6 +30,18 @@ diffwisp --lang zh --open
 第三步查看“问题”里的证据、代码差异、修复建议与验收条件。点击“复制修复提示词”，粘贴给你的编程助手。提示词只包含新增且可以确认的观察结果。工具不会代你发送代码或自动修改文件。
 
 频繁迭代时可以运行 `diffwisp serve --lang zh --open`，每轮改完点“重新扫描”。服务只监听本机回环地址，用 Ctrl+C 停止。
+
+## AI 接手前已经有未提交改动
+
+开始前运行 `diffwisp snapshot`，保存当前工作区作为本轮基准。AI 修改完成后只比较这一轮的变化。
+
+```sh
+diffwisp snapshot
+# 等编程助手完成修改
+diffwisp --since before --lang zh --open
+```
+
+快照保存在当前工作区的 Git 元数据目录，含未提交的可读明文源码和基准提交引用。它不会创建提交、切换分支或修改暂存区。始终在本机保管，完成后可以运行 `diffwisp snapshot --delete` 清理。多轮任务可以通过 `--name` 分别命名。快照记录的是两个时间点的差异，无法区分这段时间由谁编辑。
 
 ## 常用场景
 

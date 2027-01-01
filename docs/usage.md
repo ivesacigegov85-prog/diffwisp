@@ -57,6 +57,32 @@ An initial commit and an unborn HEAD have an empty baseline. For a shallow clone
 
 PR mode requires its actual target. Refresh the target separately if necessary. With no `--head`, the scanner tries `refs/remotes/origin/pr/N`, `refs/pull/N/head`, `refs/remotes/pull/N/head` and `refs/heads/pr/N`. Only `--fetch-pr` requests network access. That command updates `refs/remotes/origin/pr/N` and Git fetch metadata. It does not change the active branch. A local head and a PR number are a user-supplied pairing.
 
+## Separate one round of edits
+
+A working tree may already include human edits. Capture those changes before handing the task to an assistant. The default snapshot name is `before`.
+
+```sh
+diffwisp snapshot
+diffwisp --since before --open
+diffwisp serve --since before --open
+diffwisp snapshot --list
+diffwisp snapshot --delete
+```
+
+Use a distinct name for each task. To retain a measured line coverage baseline as well, pass `--coverage` when saving.
+
+```sh
+diffwisp snapshot --name checkout --coverage /tmp/initial.json
+diffwisp --since checkout --coverage-after /tmp/final.json --out-dir diffwisp-reports
+diffwisp snapshot --name checkout --delete
+```
+
+A snapshot is tied to one Git worktree. A capture records the current HEAD and the uncommitted, non-ignored text overlay, including staged and untracked edits as they appear on disk. It also records paths of deletions and unreadable inputs. Unchanged committed code stays in Git. The command does not create a commit, stage files, reset, stash or switch branches. Later commits can be included as long as Git still has the original base. This measures edits between two points in time, regardless of who made them.
+
+Data lives under `$(git rev-parse --absolute-git-dir)/diffwisp/snapshot-NAME.json` as **plain text**, without preview redaction. Keep it private. Name snapshots with up to 48 ASCII letters, digits, underscores or dashes. A duplicate name requires `--replace` or a different name. Delete the specific named snapshot after review. A snapshot contains source and may not be suitable on a shared machine. It is not a backup.
+
+Built-in sensitive and generated paths, policy exclusions, binary data, symlinks and oversized files are omitted and reported. Pass the same trusted `--config` at capture and review. Capture refuses an excessive uncommitted overlay instead of silently recording only part. Source totals are limited to 24 MB and the encoded file to 64 MB. `--no-source` governs reports only. Coverage input supplied with `--coverage-before` at review time overrides any stored percentage.
+
 ## Work locally
 
 ```sh

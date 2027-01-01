@@ -1,5 +1,7 @@
 # Diffwisp
 
+[![CI](https://github.com/ivesacigegov85-prog/diffwisp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ivesacigegov85-prog/diffwisp/actions/workflows/ci.yml)　Python 3.11+ · Git 2.36+ · [MIT](LICENSE)
+
 **Review the last edit your coding assistant made, before you commit it.**
 
 Diffwisp compares two Git snapshots on your machine. It shows what changed, which observations are new, and what still needs a human check. Copy a repair prompt for Codex, Claude Code, Cursor or Gemini CLI. No model account, API key or background service is required.
@@ -27,11 +29,24 @@ The report opens in your browser in English. Switch to Simplified Chinese in the
 
 Prefer a repeatable local workspace? `diffwisp serve --open` starts a loopback-only view with a **Rescan** button. Stop it with Ctrl+C. The [standalone HTML example](examples/review.html) can also be downloaded and opened offline.
 
+### Already have uncommitted work?
+
+Capture your current edits before the assistant starts. Only the differences since that baseline enter the next review. Existing findings within a file the assistant also touches are paired separately.
+
+```sh
+diffwisp snapshot
+# Let the assistant edit the project.
+diffwisp --since before --open
+```
+
+This opt-in command stores uncommitted text alongside a reference to HEAD in the worktree's private Git directory. It leaves the index and branch alone. Treat the snapshot as private source and remove it with `diffwisp snapshot --delete` when finished. [Snapshot storage and limits](docs/usage.md#separate-one-round-of-edits).
+
 ## Choose what to compare
 
 | Command | Scope |
 | --- | --- |
 | `diffwisp` | HEAD to the working tree, including staged, unstaged and non-ignored untracked source |
+| `diffwisp --since before` | Saved local snapshot to working tree, even across commits |
 | `diffwisp --staged` | HEAD to the index, ignoring later working-tree edits |
 | `diffwisp --commit HEAD` | First parent to commit, including an initial commit |
 | `diffwisp --base main --head feature` | Compare the two branch tips without switching branches |

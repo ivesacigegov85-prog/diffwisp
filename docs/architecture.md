@@ -36,6 +36,10 @@ The review view is strict TypeScript compiled into a standalone HTML document wi
 6. The [report model](../diffwisp/model.py) carries both coordinates, rule details, warnings, the effective policy and metrics. Renderers are deterministic for the same inputs, policy, toolchain and trusted plugins. See the [JSON schema](report.schema.json). Consumers should ignore unknown fields and reject unknown major schema versions.
 7. [history.py](../diffwisp/history.py) stores only opt-in summaries in SQLite. The review remains usable without a database. [server.py](../diffwisp/server.py) handles fixed-scope requests with a per-run private URL.
 
+## Optional working-tree baseline
+
+[snapshot.py](../diffwisp/snapshot.py) stores a reference to the current Git commit and a bounded overlay of uncommitted text in worktree-local Git metadata. The overlay records tombstones for deletions. Restoring this in memory avoids mutating the index or creating a commit. A subsequent comparison discards unchanged paths and reuses the same two-sided analysis and report schema.
+
 ## What stays outside the process
 
 A target's test execution, dependency installation, model inference, code edits and remote publication are deliberately separate. The optional PR fetch and trusted extension mechanism have explicit boundaries described in [SECURITY.md](../SECURITY.md). CI runs the installed package and checks that the generated JavaScript matches its TypeScript source.

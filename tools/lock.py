@@ -15,10 +15,13 @@ def main():
     ]
     for package in sorted(REVIEWED):
         name, version = package.split("==")
-        with urllib.request.urlopen(
-            f"https://pypi.org/pypi/{name}/{version}/json", timeout=25
-        ) as response:
-            release = json.load(response)
+        try:
+            with urllib.request.urlopen(
+                f"https://pypi.org/pypi/{name}/{version}/json", timeout=25
+            ) as response:
+                release = json.load(response)
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"Could not read release metadata for {package}: {exc}") from exc
         hashes = {
             f["digests"]["sha256"]
             for f in release["urls"]

@@ -293,7 +293,8 @@ def _context_priority(path, registry):
         return 0
     if p.suffix.lower() in DOC_EXT:
         return 1 if p.stem.lower() == "readme" else 3
-    if p.suffix.lower() in SOURCE_EXT | registry.languages.keys():
+    suffix = p.suffix.lower()
+    if suffix in SOURCE_EXT or suffix in registry.languages:
         return 4 if test_path(path) else 2
     return None
 

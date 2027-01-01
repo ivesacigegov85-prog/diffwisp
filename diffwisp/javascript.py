@@ -365,10 +365,15 @@ def _exports(root):
             if exported is None:
                 return None
             names.update(exported)
-        for item in walk(node):
-            if item.type == "export_specifier":
-                names.add(text(field(item, "alias") or field(item, "name")))
+        names.update(_export_specifiers(node))
     return names or None
+
+
+def _export_specifiers(node):
+    # Export lists can contain aliases and type-only specifiers.
+    for item in walk(node):
+        if item.type == "export_specifier":
+            yield text(field(item, "alias") or field(item, "name"))
 
 
 def _imports(unit, node):

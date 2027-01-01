@@ -11,7 +11,7 @@ import tempfile
 import webbrowser
 from pathlib import Path
 
-from . import __version__
+from . import __version__, snapshot
 from .coverage import read_coverage
 from .demo import demo
 from .diff import clean
@@ -41,6 +41,9 @@ def _comparison(parser):
     )
     group = parser.add_argument_group(
         "comparison (default: HEAD vs working tree, including untracked files)"
+    )
+    group.add_argument(
+        "--since", metavar="NAME", help="compare a saved local snapshot to the current worktree"
     )
     group.add_argument("--staged", action="store_true", help="review the index only")
     group.add_argument("--tracked-only", action="store_true", help="omit untracked files")
@@ -131,6 +134,19 @@ def parser():
     _comparison(scan)
     _analysis(scan)
     _output(scan)
+    saved = commands.add_parser(
+        "snapshot", help="capture uncommitted text under the private Git directory"
+    )
+    saved.add_argument("path", nargs="?", type=Path, default=Path("."))
+    saved.add_argument("--name", default="before", help="checkout-local name (default: before)")
+    saved.add_argument("--config", type=Path, metavar="FILE", help="trusted exclusions and limits")
+    saved.add_argument(
+        "--coverage", type=Path, metavar="FILE", help="save a measured baseline percentage"
+    )
+    manage = saved.add_mutually_exclusive_group()
+    manage.add_argument("--replace", action="store_true", help="replace the named snapshot")
+    manage.add_argument("--list", action="store_true", help="list snapshot names for this worktree")
+    manage.add_argument("--delete", action="store_true", help="delete the named local snapshot")
     example = commands.add_parser("demo", help="try a built-in synthetic review, no Git required")
     _analysis(example)
     _output(example)
@@ -225,7 +241,70 @@ def _history(args):
     return 0
 
 
+def _snapshot(args):
+    with Repository(args.path) as repo:
+        if args.list:
+            for name in snapshot.names(repo):
+                print(name)
+            return 0
+        if args.delete:
+            snapshot.forget(repo, args.name)
+            print(f"Deleted local snapshot {args.name}.")
+            return 0
+        policy = load_policy(args.config, Registry().rules)
+        saved = snapshot.save(
+            repo, args.name, policy, coverage=read_coverage(args.coverage), replace=args.replace
+        )
+    print(f"Saved {saved['name']} · {len(saved['overlay'])} path(s) in the local Git directory.")
+    print("Snapshot may contain source. Keep it private and remove it when finished.")
+    if saved["skipped"]:
+        print(
+            f"{len(saved['skipped'])} path(s) omitted. Their contents cannot be compared.",
+            file=sys.stderr,
+        )
+    print(f"Review with diffwisp --since {args.name} --open")
+    return 0
+
+
+def _comparison_input(args, repo, policy):
+    if args.since is not None:
+        modes = (
+            args.commit,
+            args.staged,
+            args.base,
+            args.head,
+            args.pr is not None,
+            args.fetch_pr,
+            args.merge_base,
+            args.tracked_only,
+        )
+        if any(modes):
+            raise ReviewError(
+                "--since compares a saved snapshot to the working tree. Choose one comparison mode."
+            )
+        return snapshot.compare(repo, args.since, policy)
+    return repo.compare(
+        commit=args.commit,
+        staged=args.staged,
+        base=args.base,
+        head=args.head,
+        pr=args.pr,
+        fetch_pr=args.fetch_pr,
+        merge_base=args.merge_base,
+        tracked_only=args.tracked_only,
+    ), None
+
+
+def _validate_output(args, registry):
+    if args.min_score is not None and not 0 <= args.min_score <= 100:
+        raise ReviewError("Use --min-score between 0 and 100.")
+    if args.format not in FORMATS and args.format not in registry.reporters:
+        raise ReviewError(f"Unknown format: {args.format}")
+
+
 def _perform(args):
+    if args.command == "snapshot":
+        return _snapshot(args)
     if args.command == "history":
         return _history(args)
     registry = Registry().load(args.plugin)
@@ -237,31 +316,21 @@ def _perform(args):
         return 0
     policy = load_policy(args.config, registry.rules, args.no_source)
     if args.command != "serve":
-        if args.min_score is not None and not 0 <= args.min_score <= 100:
-            raise ReviewError("Use --min-score between 0 and 100.")
-        if args.format not in FORMATS and args.format not in registry.reporters:
-            raise ReviewError(f"Unknown format: {args.format}")
+        _validate_output(args, registry)
     if args.command == "demo":
         return _publish(args, demo(policy=policy, registry=registry), registry)
 
     def scan():
         with Repository(args.path) as repo:
-            comparison = repo.compare(
-                commit=args.commit,
-                staged=args.staged,
-                base=args.base,
-                head=args.head,
-                pr=args.pr,
-                fetch_pr=args.fetch_pr,
-                merge_base=args.merge_base,
-                tracked_only=args.tracked_only,
-            )
+            comparison, baseline = _comparison_input(args, repo, policy)
             return review(
                 comparison,
                 policy=policy,
                 registry=registry,
                 inventory=Inventory.load(args.python_site, args.node_modules),
-                coverage_before=read_coverage(args.coverage_before),
+                coverage_before=read_coverage(args.coverage_before)
+                if args.coverage_before
+                else baseline,
                 coverage_after=read_coverage(args.coverage_after),
             )
 
@@ -279,6 +348,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in {
         "scan",
+        "snapshot",
         "rules",
         "history",
         "demo",
